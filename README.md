@@ -37,6 +37,7 @@ ahmadraza.github.io/
 ├── script.js                                   # Interactive canvas, typewriter, filters, modals & form logic
 ├── README.md                                   # Complete project documentation
 └── assets/
+    ├── dp.jpg                                  # Profile picture (DP) displayed in Hero & Lightbox
     ├── Syed_Muhammad_Ahmad_Raza_Resume.pdf     # Official PDF Resume linked in Hero, Experience & Education
     └── Mediatiz_Internship_Certificate.pdf     # Official Mediatiz Foundation Internship Certificate PDF
 ```
@@ -56,7 +57,7 @@ ahmadraza.github.io/
   - **Availability Pill:** Animated emerald pulse indicator (*"Open to AI & Software Engineering Opportunities"*).
   - **Dynamic Role Typewriter (`#typedRole`):** Cycles smoothly through verified roles (`AI Engineer Intern · Mediatiz Foundation`, `RAG & LLM Pipeline Developer`, `BSCS Student · NUML Islamabad`, `FastAPI & React.js Builder`).
   - **Quick Actions & Metadata Chips:** Direct PDF Resume download, Certificate modal button (`#heroCertBtn`), Contact jump link, location badge (`Islamabad, Pakistan`), and click-to-copy email (`ahmedkazmi63@gmail.com`) and phone (`0323-6703500`) buttons.
-  - **Profile Card (`#dpBtn`):** Animated rotating gradient ring avatar emblem (`AR`) with quick highlights (`RAG` AI Pipelines, `FastAPI` + `React.js`), wired to open `#dpLightbox` when a profile photo is configured.
+  - **Profile Card (`#dpBtn`):** Displays your profile picture (`assets/dp.jpg`) with hover zoom and quick highlights (`RAG` AI Pipelines, `FastAPI` + `React.js`), and opens the animated zoom-and-blur `#dpLightbox` modal on click.
   - **Core Pillars Grid:** Three spotlight cards summarizing core focus areas:
     1. *01 — AI & RAG Systems*
     2. *02 — Full-Stack Engineering*

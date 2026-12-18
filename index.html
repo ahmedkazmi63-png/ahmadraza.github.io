@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
     <!-- Top Scroll Progress Bar -->
@@ -89,19 +89,17 @@
                     </div>
                 </div>
 
-                <!-- Interactive Profile Card (Ready for photo upload) -->
+                <!-- Interactive Profile Card -->
                 <div class="hero-profile hero-animate delay-1">
                     <div class="profile-card spotlight-card">
                         <button
                             type="button"
-                            class="dp-trigger no-image"
+                            class="dp-trigger"
                             id="dpBtn"
-                            aria-label="Profile avatar card"
+                            aria-label="View profile picture full size"
+                            title="Click to view full photo"
                         >
-                            <!-- When user uploads photo, we will insert <img src="assets/dp.jpg"> and remove .no-image -->
-                            <div class="dp-ring" aria-hidden="true"></div>
-                            <span class="dp-initials" aria-hidden="true">AR</span>
-                            <span class="dp-badge-ready" aria-hidden="true">AI &amp; CS Portfolio</span>
+                            <img src="assets/dp.jpg" alt="Syed Muhammad Ahmad Raza" class="dp-img" id="dpImage">
                             <span class="dp-zoom-hint" aria-hidden="true">Click to Enlarge</span>
                         </button>
 
@@ -578,7 +576,7 @@
         <div class="lightbox-dialog">
             <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
             <div class="lightbox-media">
-                <img src="" alt="Syed Muhammad Ahmad Raza" class="lightbox-img" id="lightboxImg">
+                <img src="assets/dp.jpg" alt="Syed Muhammad Ahmad Raza" class="lightbox-img" id="lightboxImg">
             </div>
             <div class="lightbox-info">
                 <strong>Syed Muhammad Ahmad Raza</strong>
