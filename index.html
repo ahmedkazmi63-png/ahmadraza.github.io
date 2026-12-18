@@ -3,59 +3,637 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syed Muhammad Ahmad Raza | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Syed Muhammad Ahmad Raza — AI &amp; Software Developer Portfolio</title>
+    <meta name="description" content="Interactive portfolio and CV of Syed Muhammad Ahmad Raza — BSCS student at NUML Islamabad &amp; AI Engineer Intern experienced in RAG architectures, FastAPI, FAISS, Gemini API, and React.js.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <nav class="sidebar">
-        <div class="profile-section">
-            <h2>Ahmad Raza</h2>
-            <p>CS Student & Developer</p>
+    <!-- Interactive Animated Background -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-glow glow-a"></div>
+        <div class="ambient-glow glow-b"></div>
+        <div class="ambient-glow glow-c"></div>
+        <div class="bg-grid"></div>
+        <canvas id="bgCanvas"></canvas>
+    </div>
+
+    <!-- Sticky Glass Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a href="#about" class="brand">
+                <span class="brand-badge">AR</span>
+                <span class="brand-name">Ahmad Raza</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+                <a href="#about" class="nav-link active" data-section="about">About</a>
+                <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+                <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+                <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+                <a href="#education" class="nav-link" data-section="education">Education</a>
+                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+            </nav>
+
+            <div class="header-right">
+                <button type="button" class="btn btn-outline btn-sm" id="previewResumeBtn">Preview CV</button>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
-        <ul class="nav-links">
-            <li><a href="#about">About Me</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    </header>
 
-    <main class="main-content">
+    <!-- Single Long-Page Main Content -->
+    <main class="page-main">
 
-        <section id="about" class="card">
-            <h1>Welcome to My Dashboard</h1>
-            <p>Hi, I'm Syed Muhammad Ahmad Raza, a Computer Science student. I have a foundational knowledge of various programming languages and software tools. I enjoy building practical applications, exploring backend logic, and developing my problem-solving skills as I continue to learn and master new technologies.</p>
-        </section>
+        <!-- 1. Hero / About -->
+        <section class="section hero-section" id="about">
+            <div class="container hero-layout">
+                <div class="hero-content hero-animate">
+                    <p class="availability-pill">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        Open to AI &amp; Software Engineering Opportunities
+                    </p>
 
-        <section id="skills" class="card">
-            <h2>Technical Skills</h2>
-            <div class="skills-grid">
-                <span class="skill-badge">Python</span>
-                <span class="skill-badge">Java</span>
-                <span class="skill-badge">PHP</span>
-                <span class="skill-badge">HTML / CSS / JS</span>
-                <span class="skill-badge">GitHub</span>
+                    <h1 class="hero-heading">
+                        Syed Muhammad<br>
+                        <span class="gradient-text">Ahmad Raza</span>
+                    </h1>
+
+                    <p class="hero-role">
+                        <span id="typedRole">AI Engineer Intern</span><span class="typed-cursor" aria-hidden="true">|</span>
+                    </p>
+
+                    <p class="hero-summary">
+                        Adaptable Computer Science student at NUML Islamabad with practical internship experience at Mediatiz Foundation. Skilled in Machine Learning models, Retrieval-Augmented Generation (RAG) architectures, and full-stack web frameworks with strong foundations in data structures, algorithms, and database systems.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="assets/Syed_Muhammad_Ahmad_Raza_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download Resume (PDF)</a>
+                        <button type="button" class="btn btn-outline" id="heroCertBtn">View Certificate</button>
+                        <a href="#contact" class="btn btn-text">Contact Me →</a>
+                    </div>
+
+                    <div class="hero-meta-strip">
+                        <span class="meta-chip">Islamabad, Pakistan</span>
+                        <button type="button" class="meta-chip interactive-chip" data-copy="ahmedkazmi63@gmail.com">ahmedkazmi63@gmail.com</button>
+                        <button type="button" class="meta-chip interactive-chip" data-copy="0323-6703500">0323-6703500</button>
+                    </div>
+                </div>
+
+                <!-- Interactive Profile Card (Ready for photo upload) -->
+                <div class="hero-profile hero-animate delay-1">
+                    <div class="profile-card spotlight-card">
+                        <button
+                            type="button"
+                            class="dp-trigger no-image"
+                            id="dpBtn"
+                            aria-label="Profile avatar card"
+                        >
+                            <!-- When user uploads photo, we will insert <img src="assets/dp.jpg"> and remove .no-image -->
+                            <div class="dp-ring" aria-hidden="true"></div>
+                            <span class="dp-initials" aria-hidden="true">AR</span>
+                            <span class="dp-badge-ready" aria-hidden="true">AI &amp; CS Portfolio</span>
+                            <span class="dp-zoom-hint" aria-hidden="true">Click to Enlarge</span>
+                        </button>
+
+                        <div class="profile-caption">
+                            <strong>Syed Muhammad Ahmad Raza</strong>
+                            <span>BSCS · NUML Islamabad (2024–2028)</span>
+                        </div>
+
+                        <div class="profile-stats">
+                            <div class="stat-pill">
+                                <span class="stat-num">RAG</span>
+                                <span class="stat-lbl">AI Pipelines</span>
+                            </div>
+                            <div class="stat-pill">
+                                <span class="stat-num">FastAPI</span>
+                                <span class="stat-lbl">+ React.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Core Pillars -->
+            <div class="container pillars-grid">
+                <article class="card spotlight-card pillar-card reveal">
+                    <span class="card-num">01</span>
+                    <h3>AI &amp; RAG Systems</h3>
+                    <p>Designing hybrid Retrieval-Augmented Generation pipelines with FAISS vector indexing, Google Gemini API, and structured prompt engineering.</p>
+                </article>
+                <article class="card spotlight-card pillar-card reveal">
+                    <span class="card-num">02</span>
+                    <h3>Full-Stack Engineering</h3>
+                    <p>Connecting asynchronous Python FastAPI backends to responsive React.js and Tailwind CSS front-end applications.</p>
+                </article>
+                <article class="card spotlight-card pillar-card reveal">
+                    <span class="card-num">03</span>
+                    <h3>Core CS &amp; Problem Solving</h3>
+                    <p>Grounded in Data Structures &amp; Algorithms, Object-Oriented Programming, Discrete Structures, and analytical software problem solving.</p>
+                </article>
             </div>
         </section>
 
-        <section id="projects" class="card">
-            <h2>Projects</h2>
-            <div class="projects-grid">
-                
+        <!-- 2. Experience & Verified Certificate -->
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">01 // Experience &amp; Credentials</span>
+                    <h2 class="section-title">Work Experience</h2>
+                    <p class="section-lead">Hands-on AI engineering internship building and integrating production RAG pipelines.</p>
+                </div>
+
+                <div class="experience-grid">
+                    <article class="card spotlight-card exp-card reveal">
+                        <div class="card-meta">
+                            <span class="tag">Internship</span>
+                            <span class="meta-date">July 27, 2026 – September 04, 2026</span>
+                        </div>
+                        <h3>AI Engineer Intern</h3>
+                        <p class="card-subtitle">Mediatiz Foundation · Islamabad, Pakistan</p>
+                        <ul class="detail-list">
+                            <li>Designed, built, and evaluated Artificial Intelligence and Machine Learning models for technical integration.</li>
+                            <li>Developed and implemented a hybrid Retrieval-Augmented Generation (RAG) Chatbot utilizing FastAPI, Google Gemini API, FAISS vector indexing, React.js, and Tailwind CSS.</li>
+                            <li>Applied prompt engineering strategies, performed data preprocessing, and integrated AI-powered features into production application pipelines.</li>
+                            <li>Conducted model performance optimization, technical process documentation, and research into modern AI tools.</li>
+                        </ul>
+                    </article>
+
+                    <aside class="card spotlight-card cert-card reveal">
+                        <div class="card-meta">
+                            <span class="tag tag-verified">Verified Certificate</span>
+                            <span class="meta-date">Sep 04, 2026</span>
+                        </div>
+                        <h3>Internship Completion Certificate</h3>
+                        <p class="card-subtitle">Ref: MF/HR/INT/130/FT</p>
+                        <p class="cert-quote">
+                            Certifies that Syed Muhammad Ahmad Raza successfully completed his internship with Mediatiz Foundation as an AI Engineer Intern, demonstrating strong analytical problem-solving, technical competence, teamwork, and commitment to delivering quality work.
+                        </p>
+                        <div class="cert-issuer">
+                            <strong>Dr. Muhammad Rehan Rasheed</strong>
+                            <span>CEO, Mediatiz Foundation · H-8/1, Islamabad</span>
+                        </div>
+                        <div class="cert-actions">
+                            <button type="button" class="btn btn-primary btn-sm" id="openCertModalBtn">Preview Certificate</button>
+                            <a href="assets/Mediatiz_Internship_Certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open PDF ↗</a>
+                        </div>
+                    </aside>
+                </div>
             </div>
         </section>
 
-        <section id="contact" class="card">
-            <h2>Get In Touch</h2>
-            <p>I am currently seeking an internship or junior developer role where I can apply my skills and build great software.</p>
-            <div class="contact-links">
-                <a href="mailto:ahmedkazmi63@gmail.com" class="btn">Email Me</a>
-                <a href="https://github.com/ahmedkazmi63-png/ahmadraza.github.io" target="_blank" class="btn secondary">View GitHub</a>
+        <!-- 3. Projects (All 4 Verified Projects) -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">02 // Selected Work</span>
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-lead">Internship AI systems, web engineering, desktop software, and tested backend coursework — each linked directly to its GitHub repository.</p>
+                </div>
+
+                <div class="projects-stack">
+                    <!-- Project 1: RAG-Based AI Chatbot -->
+                    <article class="card spotlight-card project-featured reveal">
+                        <div class="card-meta">
+                            <span class="tag tag-verified">01 · Collaborative Internship Project · Mediatiz Foundation (AI Intern)</span>
+                            <a href="https://github.com/FurquanCodes/rag-chatbot" target="_blank" rel="noopener noreferrer" class="ext-link">github.com/FurquanCodes/rag-chatbot ↗</a>
+                        </div>
+
+                        <div class="project-featured-body">
+                            <div>
+                                <h3>RAG-Based AI Chatbot</h3>
+                                <p>
+                                    Developed collaboratively with my project partner during my AI Engineer Internship at Mediatiz Foundation. This full-stack hybrid Retrieval-Augmented Generation (RAG) chatbot indexes domain-specific knowledge via FAISS vector search and synthesizes accurate, context-grounded responses through the Google Gemini API.
+                                </p>
+                                <ul class="detail-list project-bullets">
+                                    <li><strong>Modular Architecture:</strong> Separated asynchronous FastAPI backend (<code>backend/</code>) and responsive React.js + Tailwind CSS chat interface (<code>frontend/</code>).</li>
+                                    <li><strong>Hybrid Retrieval &amp; Prompting:</strong> Combines FAISS vector indexing with prompt engineering and data preprocessing for domain-accurate answers.</li>
+                                    <li><strong>End-to-End Integration:</strong> Integrated AI pipelines for evaluation, performance optimization, and real-time conversational delivery.</li>
+                                </ul>
+                                <div class="pill-list">
+                                    <span class="skill-pill">Python</span>
+                                    <span class="skill-pill">FastAPI</span>
+                                    <span class="skill-pill">Google Gemini API</span>
+                                    <span class="skill-pill">FAISS</span>
+                                    <span class="skill-pill">React.js</span>
+                                    <span class="skill-pill">Tailwind CSS</span>
+                                </div>
+                            </div>
+
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-outline btn-sm" id="togglePipelineBtn" aria-expanded="false">
+                                    Show Architecture Flow ▾
+                                </button>
+                                <a href="https://github.com/FurquanCodes/rag-chatbot" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    View Repository ↗
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Architecture Flow Drawer -->
+                        <div class="pipeline-drawer" id="pipelineDrawer" hidden>
+                            <div class="pipeline-steps">
+                                <div class="pipe-node">
+                                    <span class="pipe-step">01</span>
+                                    <strong>React.js + Tailwind</strong>
+                                    <span>Responsive chat UI &amp; prompt input</span>
+                                </div>
+                                <span class="pipe-arrow" aria-hidden="true">→</span>
+                                <div class="pipe-node">
+                                    <span class="pipe-step">02</span>
+                                    <strong>Async FastAPI</strong>
+                                    <span>Request handling &amp; preprocessing</span>
+                                </div>
+                                <span class="pipe-arrow" aria-hidden="true">→</span>
+                                <div class="pipe-node">
+                                    <span class="pipe-step">03</span>
+                                    <strong>FAISS Vector Index</strong>
+                                    <span>Domain-specific hybrid retrieval</span>
+                                </div>
+                                <span class="pipe-arrow" aria-hidden="true">→</span>
+                                <div class="pipe-node">
+                                    <span class="pipe-step">04</span>
+                                    <strong>Google Gemini API</strong>
+                                    <span>Prompt-engineered contextual answer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Interactive Portfolio Website -->
+                    <article class="card spotlight-card project-card reveal">
+                        <div class="card-meta">
+                            <span class="tag">02 · Web Engineering</span>
+                            <a href="https://github.com/ahmedkazmi63-png/ahmadraza.github.io" target="_blank" rel="noopener noreferrer" class="ext-link">github.com/ahmedkazmi63-png/ahmadraza.github.io ↗</a>
+                        </div>
+                        <h3>Interactive Portfolio &amp; Resume Platform</h3>
+                        <p>
+                            A modern single-page developer portfolio and digital curriculum vitae built to showcase my AI engineering internship, verified credentials, technical stack, and software projects cleanly for recruiters.
+                        </p>
+                        <ul class="detail-list project-bullets">
+                            <li><strong>Interactive UI &amp; Animations:</strong> Custom HTML5 canvas particle network, cursor-responsive card spotlights, typewriter role cycler, and skill category filters.</li>
+                            <li><strong>Built-In Document Viewer:</strong> In-page PDF preview modal for both my official Resume CV and Mediatiz Foundation Internship Certificate, plus print-ready summary CV export.</li>
+                            <li><strong>Contact Integration:</strong> FormSubmit direct email delivery paired with pre-filled Gmail Web compose fallback and one-click copy controls.</li>
+                        </ul>
+                        <div class="project-footer-row">
+                            <div class="pill-list">
+                                <span class="skill-pill">HTML5</span>
+                                <span class="skill-pill">CSS3</span>
+                                <span class="skill-pill">JavaScript</span>
+                                <span class="skill-pill">Canvas API</span>
+                                <span class="skill-pill">GitHub Pages</span>
+                            </div>
+                            <a href="https://github.com/ahmedkazmi63-png/ahmadraza.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                View Repository ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Hotel Management System -->
+                    <article class="card spotlight-card project-card reveal">
+                        <div class="card-meta">
+                            <span class="tag">03 · Desktop Software · C# &amp; PostgreSQL</span>
+                            <a href="https://github.com/ahmedkazmi63-png/Hotel-Management-System" target="_blank" rel="noopener noreferrer" class="ext-link">github.com/ahmedkazmi63-png/Hotel-Management-System ↗</a>
+                        </div>
+                        <h3>Hotel Management System (Hotel Management Studio)</h3>
+                        <p>
+                            A Windows desktop front-desk management application built with C# Windows Forms and backed by PostgreSQL to manage real-time room availability, guest check-ins, check-outs, billing, and booking records.
+                        </p>
+                        <ul class="detail-list project-bullets">
+                            <li><strong>Room &amp; Booking Dashboard:</strong> Displays available rooms, active bookings, and completed booking history in a structured desktop interface.</li>
+                            <li><strong>Guest Check-In &amp; Check-Out Workflow:</strong> Captures guest name, phone number, CNIC, room selection, and check-in date; calculates stay duration and total bill on check-out before releasing the room.</li>
+                            <li><strong>PostgreSQL Persistence:</strong> Automatically initializes required database tables on startup, seeds default rooms, and persists all room and booking state reliably.</li>
+                        </ul>
+                        <div class="project-footer-row">
+                            <div class="pill-list">
+                                <span class="skill-pill">C#</span>
+                                <span class="skill-pill">Windows Forms (.NET)</span>
+                                <span class="skill-pill">PostgreSQL</span>
+                                <span class="skill-pill">Desktop UI</span>
+                                <span class="skill-pill">SQL</span>
+                            </div>
+                            <a href="https://github.com/ahmedkazmi63-png/Hotel-Management-System" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                View Repository ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: E-Commerce Backend Project -->
+                    <article class="card spotlight-card project-card reveal">
+                        <div class="card-meta">
+                            <span class="tag tag-course">04 · Course Assignment · Backend &amp; CI Testing</span>
+                            <a href="https://github.com/ahmedkazmi63-png/E-Commerce-project" target="_blank" rel="noopener noreferrer" class="ext-link">github.com/ahmedkazmi63-png/E-Commerce-project ↗</a>
+                        </div>
+                        <h3>E-Commerce Backend API (<code>POST /users</code>)</h3>
+                        <p>
+                            A structured backend service developed as a course assignment for e-commerce user registration using Node.js, Express, and PostgreSQL, complete with automated database integration tests and GitHub Actions CI.
+                        </p>
+                        <ul class="detail-list project-bullets">
+                            <li><strong>Clean Express Architecture:</strong> Modular layout separating Express app setup (<code>src/app.js</code>), HTTP entry point (<code>src/server.js</code>), registration routes (<code>src/routes/users.js</code>), and PostgreSQL pool (<code>src/db/pool.js</code>).</li>
+                            <li><strong>Database Schema Management:</strong> Auto-initializes the <code>users</code> table from <code>sql/schema.sql</code> using a parameterized PostgreSQL connection pool.</li>
+                            <li><strong>Real Integration Testing &amp; CI:</strong> Includes unmocked PostgreSQL integration tests (<code>tests/users.integration.test.js</code>) executed automatically via <code>.github/workflows/test.yml</code>.</li>
+                        </ul>
+                        <div class="project-footer-row">
+                            <div class="pill-list">
+                                <span class="skill-pill">Node.js</span>
+                                <span class="skill-pill">Express.js</span>
+                                <span class="skill-pill">PostgreSQL</span>
+                                <span class="skill-pill">Integration Testing</span>
+                                <span class="skill-pill">GitHub Actions CI</span>
+                            </div>
+                            <a href="https://github.com/ahmedkazmi63-png/E-Commerce-project" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                View Repository ↗
+                            </a>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
+        <!-- 4. Interactive Skills Section -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">03 // Technical Stack</span>
+                    <h2 class="section-title">Skills &amp; Capabilities</h2>
+                    <p class="section-lead">Filter by category to explore my languages, AI/ML tools, web stack, and CS fundamentals.</p>
+                </div>
+
+                <!-- Interactive Filter Bar -->
+                <div class="filter-bar reveal" role="tablist" aria-label="Skill categories">
+                    <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Stack</button>
+                    <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; ML</button>
+                    <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Frameworks</button>
+                    <button type="button" class="filter-btn" data-filter="lang" role="tab" aria-selected="false">Languages</button>
+                    <button type="button" class="filter-btn" data-filter="cs" role="tab" aria-selected="false">Databases &amp; CS</button>
+                </div>
+
+                <div class="skills-grid" id="skillsGrid">
+                    <article class="card spotlight-card skill-card reveal" data-category="ai">
+                        <span class="cat-tag">AI &amp; Machine Learning</span>
+                        <h3>AI Engineering &amp; RAG</h3>
+                        <div class="pill-list">
+                            <span class="skill-pill">Retrieval-Augmented Generation (RAG)</span>
+                            <span class="skill-pill">FAISS</span>
+                            <span class="skill-pill">Prompt Engineering</span>
+                            <span class="skill-pill">Scikit-Learn</span>
+                            <span class="skill-pill">Gemini API</span>
+                        </div>
+                    </article>
+
+                    <article class="card spotlight-card skill-card reveal" data-category="web">
+                        <span class="cat-tag">Web &amp; Frameworks</span>
+                        <h3>Frameworks, Backend &amp; UI</h3>
+                        <div class="pill-list">
+                            <span class="skill-pill">FastAPI</span>
+                            <span class="skill-pill">Node.js &amp; Express</span>
+                            <span class="skill-pill">React.js</span>
+                            <span class="skill-pill">Tailwind CSS</span>
+                            <span class="skill-pill">Streamlit</span>
+                            <span class="skill-pill">ASP.NET / Windows Forms</span>
+                        </div>
+                    </article>
+
+                    <article class="card spotlight-card skill-card reveal" data-category="lang">
+                        <span class="cat-tag">Programming</span>
+                        <h3>Languages</h3>
+                        <div class="pill-list">
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">C#</span>
+                            <span class="skill-pill">C++</span>
+                            <span class="skill-pill">SQL</span>
+                            <span class="skill-pill">JavaScript</span>
+                            <span class="skill-pill">PHP</span>
+                            <span class="skill-pill">HTML / CSS</span>
+                        </div>
+                    </article>
+
+                    <article class="card spotlight-card skill-card reveal" data-category="cs">
+                        <span class="cat-tag">Databases, Tools &amp; Core CS</span>
+                        <h3>Engineering Foundations</h3>
+                        <div class="pill-list">
+                            <span class="skill-pill">PostgreSQL</span>
+                            <span class="skill-pill">SQL Server</span>
+                            <span class="skill-pill">Database Design</span>
+                            <span class="skill-pill">Data Structures &amp; Algorithms (DSA)</span>
+                            <span class="skill-pill">Object-Oriented Programming (OOP)</span>
+                            <span class="skill-pill">Git, GitHub &amp; Actions CI</span>
+                            <span class="skill-pill">Integration Testing</span>
+                            <span class="skill-pill">MS Office</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Education & Coursework -->
+        <section class="section" id="education">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">04 // Academic Background</span>
+                    <h2 class="section-title">Education &amp; Coursework</h2>
+                    <p class="section-lead">Bachelor of Science in Computer Science at NUML, Islamabad.</p>
+                </div>
+
+                <div class="two-col-grid">
+                    <article class="card spotlight-card resume-card reveal">
+                        <div class="card-meta">
+                            <span class="tag">Degree</span>
+                            <span class="meta-date">2024 – 2028 (Expected)</span>
+                        </div>
+                        <h3>Bachelor of Science in Computer Science (BSCS)</h3>
+                        <p class="card-subtitle">National University of Modern Languages (NUML), Islamabad</p>
+                        <p>Building strong analytical, mathematical, and software engineering foundations with a focus on artificial intelligence, algorithms, and database systems.</p>
+                        <div class="lang-row">
+                            <span class="lang-label">Languages:</span>
+                            <span>English (Proficient) · Urdu (Native)</span>
+                        </div>
+                    </article>
+
+                    <article class="card spotlight-card resume-card reveal">
+                        <div class="card-meta">
+                            <span class="tag">Curriculum</span>
+                            <span class="meta-date">Core Subjects</span>
+                        </div>
+                        <h3>Relevant Coursework &amp; Strengths</h3>
+                        <ul class="detail-list">
+                            <li>Introduction to Artificial Intelligence</li>
+                            <li>Data Structures and Algorithms</li>
+                            <li>Database Systems &amp; Object-Oriented Programming</li>
+                            <li>Discrete Structures</li>
+                            <li>Analytical reasoning, rapid adaptability &amp; deadline-driven teamwork</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="section-actions reveal">
+                    <a href="assets/Syed_Muhammad_Ahmad_Raza_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download Full Resume (PDF)</a>
+                    <button type="button" class="btn btn-outline" id="resumePrintBtn">Print Clean Summary CV</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">05 // Contact</span>
+                    <h2 class="section-title">Let's Connect</h2>
+                    <p class="section-lead">Open to AI engineering internships, junior software roles, and collaborative technical projects.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-details reveal">
+                        <div class="card spotlight-card contact-item">
+                            <span class="contact-label">Email</span>
+                            <a href="mailto:ahmedkazmi63@gmail.com" class="contact-link">ahmedkazmi63@gmail.com</a>
+                            <button type="button" class="btn btn-outline btn-sm" data-copy="ahmedkazmi63@gmail.com">Copy Email</button>
+                        </div>
+
+                        <div class="card spotlight-card contact-item">
+                            <span class="contact-label">Phone</span>
+                            <a href="tel:+923236703500" class="contact-link">0323-6703500</a>
+                            <button type="button" class="btn btn-outline btn-sm" data-copy="0323-6703500">Copy Number</button>
+                        </div>
+
+                        <div class="card spotlight-card contact-item">
+                            <span class="contact-label">Location &amp; GitHub</span>
+                            <span class="contact-text">Islamabad, Pakistan</span>
+                            <a href="https://ahmadkazmi63-png.github.io/ahmadraza.github.io/" target="_blank" rel="noopener noreferrer" class="contact-link">https://ahmadkazmi63-png.github.io/ahmadraza.github.io/ ↗</a>
+                        </div>
+                    </div>
+
+                    <form class="card spotlight-card contact-form reveal" id="contactForm">
+                        <h3>Send a Message</h3>
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="senderName">Your Name</label>
+                                <input type="text" id="senderName" name="name" placeholder="Your name" required>
+                            </div>
+                            <div class="field">
+                                <label for="senderEmail">Your Email</label>
+                                <input type="email" id="senderEmail" name="email" placeholder="you@example.com" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="msgSubject">Subject</label>
+                            <input type="text" id="msgSubject" name="_subject" placeholder="e.g., AI / Software Developer Opportunity" required>
+                        </div>
+                        <div class="field">
+                            <label for="msgBody">Message</label>
+                            <textarea id="msgBody" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submitMsgBtn">Send Message</button>
+                            <button type="button" class="btn btn-outline" id="gmailSendBtn">Send via Gmail Web ↗</button>
+                        </div>
+                        <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
 
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; <span id="footerYear"></span> Syed Muhammad Ahmad Raza · Islamabad, Pakistan</span>
+            <a href="#about" class="footer-top">Back to Top ↑</a>
+        </div>
+    </footer>
+
+    <!-- Floating Back-to-Top Button -->
+    <a href="#about" class="float-top" id="floatTop" aria-label="Scroll back to top">↑</a>
+
+    <!-- Document Preview Modal (Certificate & Resume PDF) -->
+    <div class="doc-modal" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docModalTitle" hidden>
+        <div class="modal-backdrop" id="docModalBackdrop"></div>
+        <div class="modal-shell">
+            <div class="modal-head">
+                <h3 id="docModalTitle">Document Preview</h3>
+                <div class="modal-head-actions">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="docExternalLink">Open in New Tab ↗</a>
+                    <button type="button" class="modal-close" id="docModalClose" aria-label="Close document preview">&times;</button>
+                </div>
+            </div>
+            <div class="modal-frame-wrap">
+                <iframe src="" title="Document PDF Viewer" id="docIframe"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated DP Lightbox (Ready for uploaded photo) -->
+    <div class="dp-lightbox" id="dpLightbox" role="dialog" aria-modal="true" aria-label="Profile picture preview" hidden>
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox-dialog">
+            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+            <div class="lightbox-media">
+                <img src="" alt="Syed Muhammad Ahmad Raza" class="lightbox-img" id="lightboxImg">
+            </div>
+            <div class="lightbox-info">
+                <strong>Syed Muhammad Ahmad Raza</strong>
+                <span>BSCS Student &amp; AI Engineer Intern</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Clean Printable Resume -->
+    <section class="print-only" id="printableResume" aria-hidden="true">
+        <div class="print-header">
+            <h1>Syed Muhammad Ahmad Raza</h1>
+            <p class="print-subtitle">BSCS Student &amp; AI Engineer Intern</p>
+            <p class="print-contact">Islamabad, Pakistan | 0323-6703500 | ahmedkazmi63@gmail.com | ahmadkazmi63-png.github.io/ahmadraza.github.io/</p>
+        </div>
+        <hr>
+        <div class="print-section">
+            <h2>Professional Summary</h2>
+            <p>Adaptable Computer Science student with practical experience as an AI Engineer Intern. Skilled in developing Machine Learning models, Retrieval-Augmented Generation (RAG) architectures, and web frameworks. Possesses strong foundational knowledge in data structures, algorithms, database systems, and full-stack software development.</p>
+        </div>
+        <div class="print-section">
+            <h2>Experience</h2>
+            <p><strong>AI Engineer Intern | Mediatiz Foundation, Islamabad, Pakistan</strong> (July 27, 2026 – September 04, 2026 | Cert Ref: MF/HR/INT/130/FT)</p>
+            <ul>
+                <li>Designed, built, and evaluated AI/ML models for technical integration.</li>
+                <li>Developed a hybrid RAG Chatbot using FastAPI, Google Gemini API, FAISS vector indexing, React.js, and Tailwind CSS.</li>
+                <li>Applied prompt engineering, data preprocessing, and model optimization for production pipelines.</li>
+            </ul>
+        </div>
+        <div class="print-section">
+            <h2>Projects</h2>
+            <ul>
+                <li><strong>RAG-Based AI Chatbot (github.com/FurquanCodes/rag-chatbot):</strong> Collaborative internship project at Mediatiz Foundation indexing domain context via FAISS and generating answers via Google Gemini API, with React.js + Tailwind CSS frontend and async FastAPI backend.</li>
+                <li><strong>Personal Portfolio &amp; Interactive Resume (github.com/ahmedkazmi63-png/ahmadraza.github.io):</strong> Single-page responsive portfolio featuring interactive animations, PDF certificate/CV preview, and contact integration.</li>
+                <li><strong>Hotel Management System (github.com/ahmedkazmi63-png/Hotel-Management-System):</strong> C# Windows Forms desktop app with PostgreSQL persistence for room availability, guest check-in/check-out, billing, and booking history.</li>
+                <li><strong>E-Commerce Backend API (github.com/ahmedkazmi63-png/E-Commerce-project):</strong> Course assignment user registration API built with Node.js, Express, and PostgreSQL with real PostgreSQL integration tests and GitHub Actions CI.</li>
+            </ul>
+        </div>
+        <div class="print-section">
+            <h2>Education</h2>
+            <p><strong>Bachelor of Science in Computer Science (BSCS)</strong> — National University of Modern Languages (NUML), Islamabad (2024 – 2028 Expected)</p>
+        </div>
+        <div class="print-section">
+            <h2>Technical Skills</h2>
+            <ul>
+                <li><strong>Languages:</strong> Python, C++, SQL, JavaScript, PHP, HTML/CSS</li>
+                <li><strong>AI &amp; ML:</strong> RAG, FAISS, Prompt Engineering, Scikit-Learn, Gemini API</li>
+                <li><strong>Frameworks &amp; Tools:</strong> FastAPI, Streamlit, React.js, Tailwind CSS, ASP.NET, SQL Server, Git</li>
+            </ul>
+        </div>
+    </section>
+
+    <script src="script.js?v=5"></script>
 </body>
 </html>
